@@ -11,17 +11,16 @@ import (
 var DB *gorm.DB
 
 func ConnectToDB() {
+	dsn := os.Getenv("DB")
+	if dsn == "" {
+		log.Fatal("DB environment variable is not set")
+	}
 
 	var err error
-	var dsn string = os.Getenv("DB")
-	if dsn == "" {
-		log.Fatal("DB URL not provided")
-	}
 	DB, err = gorm.Open(postgres.Open(dsn), &gorm.Config{})
-
 	if err != nil {
-		log.Fatalf("Failed to connecto to databse %v", err.Error())
-		return
+		log.Fatalf("Failed to connect to database: %v", err)
 	}
 
+	log.Println("Successfully connected to PostgreSQL")
 }

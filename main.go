@@ -1,7 +1,9 @@
 package main
 
 import (
+	"log"
 	"os"
+
 	"portfolio_server/controllers"
 	"portfolio_server/initalizers"
 
@@ -17,19 +19,20 @@ func init() {
 func main() {
 	app := fiber.New()
 
-	corsConfig := cors.New(cors.Config{
-		AllowOrigins:     "*", // Allow all origins (change as needed)
-		AllowMethods:     "POST",
+	app.Use(cors.New(cors.Config{
+		AllowOrigins:     "https://ashwink123.github.io",
+		AllowMethods:     "POST, OPTIONS",
 		AllowHeaders:     "Origin, Content-Type, Accept",
 		AllowCredentials: false,
-		MaxAge:           3600, // Cache CORS preflight results for 1 hour
-	})
-
-	app.Use(corsConfig)
+		MaxAge:           3600,
+	}))
 
 	app.Post("/contact", controllers.Contact)
 
-	PORT := os.Getenv("PORT")
-	app.Listen(PORT)
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
 
+	log.Fatal(app.Listen(":" + port))
 }
