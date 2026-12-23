@@ -6,6 +6,7 @@ import (
 
 	"portfolio_server/controllers"
 	"portfolio_server/initalizers"
+	"portfolio_server/models"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
@@ -14,6 +15,12 @@ import (
 func init() {
 	initalizers.LoadEnvVariables()
 	initalizers.ConnectToDB()
+
+	if err := initalizers.DB.AutoMigrate(&models.Contact{}); err != nil {
+		log.Fatal("Database migration failed: ", err)
+	}
+
+	log.Println("Database migration completed successfully")
 }
 
 func main() {
